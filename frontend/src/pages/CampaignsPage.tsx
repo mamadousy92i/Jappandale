@@ -3,7 +3,6 @@ import { Link, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { FolderKanban, Plus, RefreshCw, Search, Sparkles } from "lucide-react";
 
-import { Reveal } from "@/components/Reveal";
 import { MyCampaigns } from "@/components/account/MyCampaigns";
 import { CampaignCard } from "@/components/campaigns/CampaignCard";
 import { Button } from "@/components/ui/button";
@@ -259,14 +258,8 @@ function CampaignsPage() {
                 </div>
               ) : (
                 <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                  {campaigns.map((campaign, index) => (
-                    <Reveal
-                      key={campaign.id}
-                      delay={(index % 3) * 100}
-                      className="h-full"
-                    >
-                      <CampaignCard campaign={campaign} />
-                    </Reveal>
+                  {campaigns.map((campaign) => (
+                    <CampaignCard key={campaign.id} campaign={campaign} />
                   ))}
                 </div>
               )}
