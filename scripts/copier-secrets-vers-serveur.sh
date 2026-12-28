@@ -3,7 +3,7 @@
 # vers le .env d'un serveur, SANS jamais les afficher, puis redémarre le backend.
 #
 # Utilisation :
-#   bash scripts/copier-secrets-vers-serveur.sh root@191.215.43.63
+#   bash scripts/copier-secrets-vers-serveur.sh root@189.105.60.209
 #
 # Nécessite la clé SSH ~/.ssh/jappandale_vps autorisée sur le serveur.
 

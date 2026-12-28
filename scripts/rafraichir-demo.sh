@@ -6,13 +6,13 @@
 # Utilisation, depuis n'importe où sur cette machine :
 #   bash scripts/rafraichir-demo.sh [utilisateur@adresse]
 #
-# Sans argument, vise le serveur de https://jappandale.tech (root@191.215.43.63).
+# Sans argument, vise le serveur de https://jappandale.tech (root@189.105.60.209).
 #
 # Nécessite la clé SSH configurée précédemment (~/.ssh/jappandale_vps).
 
 set -e
 
-SERVEUR="${1:-root@191.215.43.63}"
+SERVEUR="${1:-root@189.105.60.209}"
 CLE="$HOME/.ssh/jappandale_vps"
 
 if [ ! -f "$CLE" ]; then

@@ -271,7 +271,8 @@ Ce qui a été mis en place sur le VPS Hostinger (Ubuntu), en plus des étapes c
 
 - **Sauvegardes** : `/usr/local/bin/jappandale-backup.sh`, lancé chaque nuit à 3 h par
   `/etc/cron.d/jappandale-backup`. Il écrit dans `/opt/backups` (accès root uniquement) un dump de la base
-  et une archive des médias, et garde 7 jours. Ces sauvegardes sont sur le même serveur : activez aussi les
+  et une archive des médias, et garde 7 jours. Le Mac de Mamadou en récupère une
+  copie chaque jour à midi (`~/Jappandale-sauvegardes`, 30 jours). Activez aussi les
   sauvegardes automatiques de Hostinger.
 - **Reprise de données depuis une autre instance** (base + médias publics, sans les pièces KYC) :
 
