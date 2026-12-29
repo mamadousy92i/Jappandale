@@ -31,6 +31,7 @@ import { Button } from "@/components/ui/button"
 import { ApiError, apiFetch } from "@/lib/api"
 import { useAuth } from "@/lib/auth"
 import { formatFcfa } from "@/lib/format"
+import { applyCampaignMeta } from "@/lib/seo"
 import type { CampaignCategory, CampaignDetail } from "@/lib/types"
 
 const categoryIcons: Record<CampaignCategory, LucideIcon> = {
@@ -238,6 +239,7 @@ function CampaignDetailPage() {
       .then((data) => {
         if (cancelled) return
         setCampaign(data as CampaignDetail)
+        applyCampaignMeta(data as CampaignDetail)
         setLoading(false)
       })
       .catch((err: unknown) => {

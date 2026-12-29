@@ -5,8 +5,19 @@
 	email {$CADDY_ACME_EMAIL}
 }
 
-# Le domaine nu et sa version « www » servent la même application (même certificat).
-{$DOMAIN}, www.{$DOMAIN} {
+# Page HTML brute pour le backend (balises de référencement) : port interne au
+# réseau Docker, jamais publié sur Internet.
+http://:8081 {
+	root * /srv/app
+	file_server
+}
+
+# Une seule adresse officielle : « www » redirige vers le domaine nu.
+www.{$DOMAIN} {
+	redir https://{$DOMAIN}{uri} permanent
+}
+
+{$DOMAIN} {
 	encode zstd gzip
 
 	# API, back-office Django, admin technique : tout part vers gunicorn.
@@ -34,12 +45,51 @@
 		file_server
 	}
 
-	# Application React (SPA) : tout le reste, avec repli sur index.html
-	# pour que les routes côté client (ex: /campagnes/mon-slug) fonctionnent
-	# après un rechargement de page.
-	handle {
+	@robots path /robots.txt /sitemap.xml
+	handle @robots {
+		rewrite * /api/seo{path}
+		reverse_proxy backend:8000
+	}
+
+	# Pages personnelles : servies telles quelles et jamais référencées. Elles ne
+	# passent pas par le backend (certaines adresses contiennent un jeton secret).
+	@private path /compte* /connexion /mot-de-passe/* /notifications /messages /verifier-email /administration* /partenaires* /mes-documents /passeport/* /comment-ca-marche /campagnes/nouvelle /campagnes/*/*
+	handle @private {
 		root * /srv/app
-		try_files {path} /index.html
+		header X-Robots-Tag noindex
+		rewrite * /index.html
 		file_server
+	}
+
+	# Fichiers compilés du site (scripts, styles, images, polices).
+	@asset {
+		not path /
+		file {
+			root /srv/app
+		}
+	}
+	handle @asset {
+		root * /srv/app
+		file_server
+	}
+
+	# Pages publiques : le backend y insère titre, description et image propres à
+	# chaque page. S'il est indisponible, on sert l'application telle quelle.
+	handle {
+		rewrite * /api/seo/page{path}
+		reverse_proxy backend:8000 {
+			@panne status 5xx
+			handle_response @panne {
+				root * /srv/app
+				rewrite * /index.html
+				file_server
+			}
+		}
+	}
+	handle_errors 502 503 504 {
+		@page not path /api/health/* /api/auth/* /api/campaigns/* /api/contributions/* /api/payments/* /admin/*
+		root * /srv/app
+		rewrite @page /index.html
+		file_server @page
 	}
 }

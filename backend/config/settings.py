@@ -172,6 +172,8 @@ EMAIL_LOGO_PATH = env(
 EMAIL_OTP_TTL = env.int("EMAIL_OTP_TTL", default=600)
 ADMIN_MFA_OTP_TTL = env.int("ADMIN_MFA_OTP_TTL", default=600)
 FRONTEND_URL = env("FRONTEND_URL", default="http://localhost:5173")
+# Page HTML du frontend, lue sur le réseau interne Docker (voir apps/core/seo.py).
+FRONTEND_SHELL_URL = env("FRONTEND_SHELL_URL", default="http://caddy:8081/index.html")
 
 # Clé partagée pour l'API interne du moteur Score Jappandale (apps/scoring).
 # Authentifie les appels service-à-service (hors JWT utilisateur). Vide par
